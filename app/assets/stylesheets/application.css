@@ -119,3 +119,51 @@ a.danger { color: #dc2626; }
   cursor: pointer;
 }
 .form-actions input[type="submit"]:hover { background: #1d4ed8; }
+
+/* Pictures */
+.post-card-image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 4px 4px 0 0;
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.post-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.post-picture {
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+.current-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.current-picture-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+.current-picture-item img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #e5e7eb;
+}
+a.remove-picture {
+  font-family: sans-serif;
+  font-size: 0.75rem;
+  color: #dc2626;
+}
+
+.field small { font-family: sans-serif; font-size: 0.8rem; color: #6b7280; }

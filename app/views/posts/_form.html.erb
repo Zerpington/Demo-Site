@@ -24,6 +24,26 @@
     <%= f.datetime_local_field :published_at %>
   </div>
 
+  <div class="field">
+    <%= f.label :pictures, "Pictures" %>
+    <% if post.pictures.attached? %>
+      <div class="current-pictures">
+        <% post.pictures.each do |pic| %>
+          <div class="current-picture-item">
+            <%= image_tag pic, alt: "Post picture", class: "post-picture" %>
+            <%= link_to "Remove",
+                  post_picture_path(post, pic),
+                  data: { turbo_method: :delete, turbo_confirm: "Remove this picture?" },
+                  class: "remove-picture"
+            %>
+          </div>
+        <% end %>
+      </div>
+    <% end %>
+    <%= f.file_field :pictures, multiple: true, accept: "image/*" %>
+    <small>You can select multiple images. New uploads are added to existing ones.</small>
+  </div>
+
   <div class="form-actions">
     <%= f.submit %>
   </div>

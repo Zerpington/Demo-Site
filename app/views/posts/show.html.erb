@@ -12,6 +12,12 @@
     </p>
   </header>
 
+  <% if @post.pictures.attached? %>
+    <div class="post-pictures">
+      <%= render partial: "images", locals: { post: @post } %>
+    </div>
+  <% end %>
+
   <div class="post-body">
     <%= simple_format(@post.body) %>
   </div>

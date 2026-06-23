@@ -6,8 +6,11 @@
   <% if @posts.any? %>
     <div class="posts-list">
       <% @posts.each do |post| %>
-        <%= next if post.draft? %> 
+        <%= next if post.draft? && post.user != current_user %> 
         <article class="post-card">
+          <% if post.pictures.attached? %>
+            <%= render partial: "images", locals: { post: post } %>
+          <% end %>
           <h2><%= link_to post.title, post %></h2>
           <p class="post-meta">
             <% if post.published_at %>
