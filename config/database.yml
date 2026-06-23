@@ -41,12 +41,19 @@
 
 # PostgreSQL. Versions 9.2 and up are supported.
 
-development:
+default: &default
   adapter: postgresql
   encoding: unicode
-  database: development_database
   pool: 5
   username: postgres
   password: postgres
   host: 172.21.16.1
   port: 5432
+
+development:
+  <<: *default
+  database: development_database
+
+test:
+  <<: *default
+  database: test_database
