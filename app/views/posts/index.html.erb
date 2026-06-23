@@ -1,0 +1,32 @@
+<% content_for :title, "My Blog" %>
+
+<div class="posts-index">
+  <h1>Blog Posts</h1>
+
+  <% if @posts.any? %>
+    <div class="posts-list">
+      <% @posts.each do |post| %>
+        <article class="post-card">
+          <h2><%= link_to post.title, post %></h2>
+          <p class="post-meta">
+            <% if post.published_at %>
+              <%= post.published_at.strftime("%B %-d, %Y") %>
+            <% else %>
+              <em>Draft</em>
+            <% end %>
+          </p>
+          <p class="post-excerpt"><%= truncate(post.body, length: 200) %></p>
+          <div class="post-actions">
+            <%= link_to "Read more →", post %>
+            <% if user_signed_in? && post.user == current_user %>
+              <%= link_to "Edit", edit_post_path(post) %>
+              <%= link_to "Delete", post, data: { turbo_method: :delete, turbo_confirm: "Delete this post?" }, class: "danger" %>
+            <% end %>
+          </div>
+        </article>
+      <% end %>
+    </div>
+  <% else %>
+    <p class="empty-state">No posts yet. <%= link_to "Write the first one!", new_post_path if user_signed_in? %></p>
+  <% end %>
+</div>

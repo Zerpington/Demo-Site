@@ -1,0 +1,30 @@
+<%= form_with model: post do |f| %>
+  <% if post.errors.any? %>
+    <div class="form-errors">
+      <ul>
+        <% post.errors.full_messages.each do |msg| %>
+          <li><%= msg %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="field">
+    <%= f.label :title %>
+    <%= f.text_field :title, placeholder: "Post title" %>
+  </div>
+
+  <div class="field">
+    <%= f.label :body %>
+    <%= f.text_area :body, rows: 15, placeholder: "Write your post here..." %>
+  </div>
+
+  <div class="field">
+    <%= f.label :published_at, "Publish date (leave blank to save as draft)" %>
+    <%= f.datetime_local_field :published_at %>
+  </div>
+
+  <div class="form-actions">
+    <%= f.submit %>
+  </div>
+<% end %>
