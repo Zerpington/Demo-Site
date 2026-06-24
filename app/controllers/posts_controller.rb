@@ -27,7 +27,9 @@ class PostsController < ApplicationController
   end
 
   def update
-    if @post.update(post_params)
+    pictures = post_params[:pictures]
+    if @post.update(post_params.except(:pictures))
+      @post.pictures.attach(pictures) if pictures.present?
       redirect_to @post, notice: "Post updated."
     else
       render :edit, status: :unprocessable_entity
