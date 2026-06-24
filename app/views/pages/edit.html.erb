@@ -1,0 +1,32 @@
+<% content_for :title, "Edit About" %>
+
+<div class="post-form-page">
+  <h1>Edit About Page</h1>
+
+  <%= form_with model: @page, url: about_path, method: :patch do |f| %>
+    <% if @page.errors.any? %>
+      <div class="form-errors">
+        <ul>
+          <% @page.errors.full_messages.each do |msg| %>
+            <li><%= msg %></li>
+          <% end %>
+        </ul>
+      </div>
+    <% end %>
+
+    <div class="field">
+      <%= f.label :title %>
+      <%= f.text_field :title %>
+    </div>
+
+    <div class="field">
+      <%= f.label :content %>
+      <%= f.text_area :content, rows: 15 %>
+    </div>
+
+    <div class="form-actions">
+      <%= f.submit "Save" %>
+      <%= link_to "Cancel", about_path, style: "margin-left: 1rem;" %>
+    </div>
+  <% end %>
+</div>

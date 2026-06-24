@@ -1,0 +1,18 @@
+<% content_for :title, @page.title %>
+
+<div class="about-page">
+  <div class="about-hero">
+    <%= image_tag "logo.jpg", alt: "Zerpington", class: "about-logo" %>
+    <h1><%= @page.title %></h1>
+  </div>
+
+  <div class="about-body">
+    <%= simple_format(@page.content) %>
+  </div>
+
+  <% if user_signed_in? %>
+    <div class="about-actions">
+      <%= link_to "Edit", edit_about_path, class: "nav-btn" %>
+    </div>
+  <% end %>
+</div>
