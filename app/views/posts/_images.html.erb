@@ -1,3 +1,3 @@
 <% post.pictures.each do |pic| %>
-  <%= image_tag pic, alt: "Post picture", class: "post-picture" %>
+  <%= image_tag url_for(pic), alt: "Post picture", class: "post-picture" %>
 <% end %>
