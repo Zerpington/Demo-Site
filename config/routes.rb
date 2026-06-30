@@ -2,7 +2,7 @@ Rails.application.routes.draw do
   get  "about",      to: "pages#about",  as: :about
   get  "about/edit", to: "pages#edit",   as: :edit_about
   patch "about",     to: "pages#update"
-  devise_for :users
+  devise_for :users, controllers: { sessions: 'users/sessions' }
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
