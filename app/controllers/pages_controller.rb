@@ -3,16 +3,25 @@ class PagesController < ApplicationController
   before_action :set_page
 
   def about
+    render inertia: 'Pages/About', props: {
+      page: { title: @page.title, content: @page.content }
+    }
   end
 
   def edit
+    render inertia: 'Pages/Edit', props: {
+      page: { title: @page.title, content: @page.content }
+    }
   end
 
   def update
     if @page.update(page_params)
       redirect_to about_path, notice: "About page updated."
     else
-      render :edit, status: :unprocessable_entity
+      render inertia: 'Pages/Edit', props: {
+        page: { title: @page.title, content: @page.content },
+        errors: @page.errors.messages.transform_values(&:first)
+      }, status: :unprocessable_entity
     end
   end
 
@@ -26,6 +35,6 @@ class PagesController < ApplicationController
   end
 
   def page_params
-    params.require(:page).permit(:title, :content)
+    params.permit(:title, :content)
   end
 end

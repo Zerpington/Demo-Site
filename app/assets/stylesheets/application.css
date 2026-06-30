@@ -130,6 +130,8 @@ a.danger { color: #dc2626; }
 .field { margin-bottom: 1.25rem; display: flex; flex-direction: column; gap: 0.35rem; }
 .field label { font-family: sans-serif; font-size: 0.875rem; font-weight: 600; color: #2A1A0E; }
 .field input[type="text"],
+.field input[type="email"],
+.field input[type="password"],
 .field input[type="datetime-local"],
 .field textarea {
   border: 1px solid #F0D9C0;
@@ -380,3 +382,11 @@ a.danger { color: #dc2626; }
   color: #2A1A0E;
 }
 .about-actions { margin-top: 2rem; }
+
+/* ── Sign in ── */
+.sign-in-page {
+  max-width: 400px;
+  margin: 2rem auto;
+}
+.sign-in-page h1 { font-size: 1.75rem; margin-bottom: 1.5rem; color: #1E1008; }
+.sign-in-form { background: #fff; border: 1px solid #F0D9C0; border-radius: 8px; padding: 2rem; box-shadow: 0 1px 4px rgba(30,16,8,0.07); }

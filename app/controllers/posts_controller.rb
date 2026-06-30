@@ -5,13 +5,21 @@ class PostsController < ApplicationController
 
   def index
     @posts = Post.order(published_at: :desc, created_at: :desc)
+    render inertia: 'Posts/Index', props: {
+      posts: @posts.map { |post| serialize_post(post) }
+    }
   end
 
   def show
+    render inertia: 'Posts/Show', props: {
+      post: serialize_post(@post)
+    }
   end
 
   def new
-    @post = current_user.posts.build
+    render inertia: 'Posts/New', props: {
+      post: { title: '', body: '', published_at: nil, pictures: [] }
+    }
   end
 
   def create
@@ -19,11 +27,17 @@ class PostsController < ApplicationController
     if @post.save
       redirect_to @post, notice: "Post created."
     else
-      render :new, status: :unprocessable_entity
+      render inertia: 'Posts/New', props: {
+        post: { title: @post.title, body: @post.body, published_at: @post.published_at, pictures: [] },
+        errors: @post.errors.messages.transform_values(&:first)
+      }, status: :unprocessable_entity
     end
   end
 
   def edit
+    render inertia: 'Posts/Edit', props: {
+      post: serialize_post(@post)
+    }
   end
 
   def update
@@ -32,7 +46,10 @@ class PostsController < ApplicationController
       @post.pictures.attach(pictures) if pictures.present?
       redirect_to @post, notice: "Post updated."
     else
-      render :edit, status: :unprocessable_entity
+      render inertia: 'Posts/Edit', props: {
+        post: serialize_post(@post),
+        errors: @post.errors.messages.transform_values(&:first)
+      }, status: :unprocessable_entity
     end
   end
 
@@ -52,6 +69,18 @@ class PostsController < ApplicationController
   end
 
   def post_params
-    params.require(:post).permit(:title, :body, :published_at, pictures: [])
+    params.permit(:title, :body, :published_at, pictures: [])
+  end
+
+  def serialize_post(post)
+    {
+      id: post.id,
+      title: post.title,
+      body: post.body,
+      published_at: post.published_at,
+      draft: post.draft?,
+      user_id: post.user_id,
+      pictures: post.pictures.map { |pic| { id: pic.id, url: url_for(pic) } }
+    }
   end
 end

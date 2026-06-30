@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(which ruby *)",
+      "Read(//usr/local/**)",
+      "Read(//usr/**)",
+      "Bash(ls /c/Users/seanj/AppData/Local/ 2>/dev/null | grep -i ruby; ls /c/Users/seanj/AppData/Roaming/ 2>/dev/null | grep -i ruby; find /c/Users/seanj/AppData -maxdepth 4 -name \"ruby.exe\" 2>/dev/null | head -5)",
+      "Read(//c/Users/seanj/AppData/Local//**)",
+      "Read(//c/Users/seanj/AppData/Roaming//**)",
+      "Read(//c/Users/seanj/AppData/**)",
+      "Bash(cmd.exe /c \"where ruby\")",
+      "Bash(cmd.exe /c \"ruby -e \\\\\"puts RUBY_VERSION\\\\\" && ruby -e \\\\\"puts Gem.bin_path\\('rails','rails'\\)\\\\\"\")"
+    ]
+  }
+}
